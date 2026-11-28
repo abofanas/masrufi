@@ -1,405 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Masrufi — the budget app that speaks Arabic</title>
-<meta name="description" content="Masrufi is a private budgeting app built for Libya: manual and Arabic voice entry, Libyan dinar wallets, budgets, goals, debts and subscriptions, all on your phone.">
-<meta property="og:title" content="Masrufi — budgeting built for Libya">
-<meta property="og:description" content="Voice entry in Arabic, Libyan dinar wallets, budgets and goals. Your data never leaves your phone.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181818'/%3E%3Crect x='14' y='30' width='8' height='20' rx='3' fill='%235B93E5'/%3E%3Crect x='28' y='20' width='8' height='30' rx='3' fill='%235B93E5'/%3E%3Crect x='42' y='36' width='8' height='14' rx='3' fill='%235B93E5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#000000; --bg1:#181818; --bg2:#1F1F1F; --bg3:#272727; --bg4:#313131;
-  --text-primary:#F2F2F2; --text-secondary:#A8A8A8; --text-faint:#9A9A9A;
-  --accent:#5B93E5; --accent-hover:#75A6EB; --accent-click:#3F78CE;
-  --border:#2E2E2E;
-  --s0:0; --s2:2px; --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s24:24px; --s32:32px; --s40:40px; --s48:48px; --s64:64px; --s80:80px; --s96:96px;
-  --r2:2px; --r4:4px; --r6:6px; --r8:8px; --r12:12px; --r16:16px; --r24:24px; --rfull:9999px;
-  --ease:cubic-bezier(0.22,1,0.36,1);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text-primary);font-size:16px;line-height:24px;-webkit-font-smoothing:antialiased}
-.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#000;padding:8px 12px;border-radius:0 0 8px 0;z-index:100}
-.skip:focus{left:0}
-.container{max-width:1200px;margin:0 auto;padding:0 var(--s24)}
-h1,h2,h3,h4{text-wrap:balance;font-weight:600;color:var(--text-primary)}
-p{text-wrap:pretty}
-.heading-1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.02em}
-.heading-2{font-size:48px;line-height:48px;font-weight:600;letter-spacing:-0.02em}
-.heading-3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.01em}
-.heading-6{font-size:20px;line-height:28px;font-weight:600}
-.title-2{font-size:18px;line-height:28px;font-weight:500}
-.title-3{font-size:16px;line-height:24px;font-weight:500}
-.body-3{font-size:16px;line-height:24px;font-weight:400}
-.body-5{font-size:14px;line-height:20px;font-weight:500}
-.body-6{font-size:14px;line-height:20px;font-weight:400}
-.caption-2{font-size:14px;line-height:20px;font-weight:400;color:var(--text-secondary)}
-.caption-4{font-size:12px;line-height:16px;font-weight:500;color:var(--text-faint)}
-.mono{font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;line-height:24px;padding:8px 12px;border-radius:var(--r12);border:none;cursor:pointer;text-decoration:none;transition:background .3s var(--ease),transform .3s var(--ease),color .3s var(--ease)}
-.btn-primary{background:var(--accent);color:#0A0F18}
-.btn-primary:hover{background:var(--accent-hover)}
-.btn-primary:active{background:var(--accent-click);transform:scale(0.98)}
-.btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn-secondary{background:transparent;color:var(--text-primary);border:1px solid var(--border)}
-.btn-secondary:hover{background:var(--bg2)}
-.btn-lg{font-size:18px;line-height:28px;padding:12px 16px}
-.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:24px;background:rgba(24,24,24,0.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:var(--rfull);padding:8px 12px 8px 20px;max-width:calc(100% - 32px)}
-.nav-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--text-primary);text-decoration:none}
-.nav-links{display:flex;gap:24px;list-style:none}
-.nav-links a{text-decoration:none;color:var(--text-secondary);font-size:14px;font-weight:500;transition:color .3s var(--ease)}
-.nav-links a:hover{color:var(--text-primary)}
-.nav-links a[aria-current="page"]{color:var(--text-primary);font-weight:600}
-.menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;width:44px;height:44px}
-.mobile-panel{display:none}
-.hero{padding:160px 0 80px}
-.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center}
-.hero-copy h1{max-width:680px;color:var(--text-primary)}
-.hero-copy .sub{margin-top:24px;max-width:680px;color:var(--text-secondary);font-size:18px;line-height:28px}
-.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.proof-strip{display:flex;gap:24px;margin-top:48px;flex-wrap:wrap}
-.proof-item{display:flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:14px;font-weight:500}
-/* Phone mockup */
-.phone-wrap{display:flex;justify-content:center}
-.phone{width:300px;border-radius:48px;background:var(--bg2);border:1px solid var(--border);padding:12px;box-shadow:0 24px 80px rgba(0,0,0,0.6)}
-.screen{background:var(--bg);border-radius:38px;overflow:hidden;padding:24px 20px 28px;display:flex;flex-direction:column;gap:16px;min-height:560px}
-.scr-top{display:flex;justify-content:space-between;align-items:center}
-.scr-hi{font-size:12px;color:var(--text-faint);font-weight:500}
-.scr-name{font-size:14px;font-weight:600}
-.avatar{width:32px;height:32px;border-radius:var(--rfull);background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9BBDF0}
-.bal-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r16);padding:16px}
-.bal-label{font-size:12px;color:var(--text-faint);font-weight:500}
-.bal-num{font-size:30px;line-height:36px;font-weight:600;margin-top:4px}
-.bal-num span{font-size:16px;color:var(--text-secondary);font-weight:500}
-.bal-delta{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:12px;font-weight:600;color:#6FCF97;background:rgba(111,207,151,0.12);padding:4px 8px;border-radius:var(--rfull)}
-.bars{display:flex;align-items:flex-end;gap:8px;height:72px;padding:4px 2px}
-.bars i{flex:1;border-radius:var(--r4);background:var(--bg4);display:block}
-.bars i.hot{background:var(--accent)}
-.tx{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r12);padding:12px}
-.tx .ic{width:32px;height:32px;border-radius:var(--r8);background:var(--bg3);display:flex;align-items:center;justify-content:center;flex:none}
-.tx .tt{flex:1;min-width:0}
-.tx .tt b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx .tt span{font-size:11px;color:var(--text-faint)}
-.tx .amt{font-size:13px;font-weight:600}
-.tx .amt.out{color:#E57373}.tx .amt.in{color:#6FCF97}
-.voice-fab{align-self:center;margin-top:auto;width:56px;height:56px;border-radius:var(--rfull);background:var(--accent);display:flex;align-items:center;justify-content:center}
-/* Tagline */
-.tagline{padding:96px 0}
-.tagline p{max-width:680px;font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.01em}
-.tagline .w{color:var(--text-primary);opacity:.28;transition:opacity .6s var(--ease)}
-.tagline .w.on{opacity:1}
-section{padding:80px 0}
-.section-head{max-width:680px;margin-bottom:48px}
-.section-head h2{margin-bottom:16px}
-.section-head p{color:var(--text-secondary)}
-/* Bento */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.tile{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r24);padding:32px}
-.tile.wide{grid-column:span 2}
-.tile .icon{display:inline-flex;width:auto;height:auto;margin:0 10px 0 0;vertical-align:-3px}
-.tile h3{margin-bottom:8px;display:inline}
-.tile p{color:var(--text-secondary)}
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.step{padding:32px;border-radius:var(--r24);background:var(--bg1);border:1px solid var(--border)}
-.step .num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--rfull);background:var(--accent);color:#0A0F18;font-size:14px;font-weight:700;margin-bottom:16px}
-.step h3{margin-bottom:8px}
-.step p{color:var(--text-secondary)}
-/* Privacy band */
-.privacy{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r24);padding:64px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.privacy h2{margin-bottom:16px}
-.privacy p{color:var(--text-secondary)}
-.privacy ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.privacy li{display:flex;gap:12px;align-items:flex-start;color:var(--text-secondary);font-size:14px;line-height:20px}
-.privacy li svg{flex:none;margin-top:2px}
-/* FAQ */
-.faq{max-width:760px;margin:0 auto}
-.faq details{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r16);margin-bottom:12px;overflow:hidden}
-.faq summary{cursor:pointer;padding:16px 24px;font-weight:600;font-size:18px;line-height:28px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary .pl{flex:none;width:24px;height:24px;border-radius:var(--rfull);background:var(--bg3);display:flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
-.faq details[open] summary .pl{transform:rotate(45deg)}
-.faq .a{padding:0 24px 24px;color:var(--text-secondary)}
-/* Final */
-.final{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r24);padding:80px 48px;text-align:center}
-.final h2{max-width:680px;margin:0 auto 16px}
-.final p{color:var(--text-secondary);max-width:560px;margin:0 auto 32px}
-.waitlist{display:flex;gap:12px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
-.waitlist input{flex:1;min-width:220px;padding:8px 12px;height:48px;border-radius:var(--r12);border:1px solid var(--border);background:var(--bg);color:var(--text-primary);font:inherit;font-size:16px}
-.waitlist input::placeholder{color:var(--text-faint)}
-.waitlist input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.waitlist .err{width:100%;color:#E57373;font-size:14px;display:none}
-.form-note{color:var(--text-secondary);font-size:14px;margin-top:16px;min-height:20px}
-footer{padding:48px 0 64px}
-.foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.foot-links{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
-.foot-links a{color:var(--text-secondary);text-decoration:none;font-size:14px}
-.foot-links a:hover{color:var(--text-primary)}
-.legal{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.legal div{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r16);padding:24px}
-.legal h4{font-size:16px;margin-bottom:8px}
-.legal p{font-size:14px;color:var(--text-secondary)}
-.rv{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .rv{opacity:1;transform:none;transition:none}
-  .tagline .w{opacity:1;transition:none}
-  *{transition-duration:0.01ms !important}
-}
-@media (max-width:960px){
-  .hero-grid{grid-template-columns:1fr;gap:48px}
-  .bento{grid-template-columns:1fr 1fr}
-  .tile.wide{grid-column:span 2}
-  .steps{grid-template-columns:1fr 1fr}
-  .privacy{grid-template-columns:1fr;gap:32px;padding:48px 32px}
-  .heading-1{font-size:48px;line-height:48px}
-  .heading-2{font-size:36px;line-height:40px}
-}
-@media (max-width:640px){
-  .nav-links,.nav .btn{display:none}
-  .menu-toggle{display:block}
-  .mobile-panel{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,0.96);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;padding:0 32px;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
-  .mobile-panel.open{opacity:1;pointer-events:auto}
-  .mobile-panel a{font-size:30px;line-height:36px;font-weight:600;color:var(--text-primary);text-decoration:none;padding:12px 0;opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-  .mobile-panel.open a{opacity:1;transform:none}
-  .mobile-panel.open a:nth-child(1){transition-delay:.06s}.mobile-panel.open a:nth-child(2){transition-delay:.12s}.mobile-panel.open a:nth-child(3){transition-delay:.18s}.mobile-panel.open a:nth-child(4){transition-delay:.24s}
-  .bento,.steps,.legal{grid-template-columns:1fr}
-  .tile.wide{grid-column:span 1}
-  .heading-1{font-size:36px;line-height:40px}
-  .tagline p{font-size:30px;line-height:36px}
-  .hero{padding:140px 0 64px}
-  section{padding:64px 0}
-  .final{padding:64px 24px}
-}
-</style>
-
-<style id="taste-pass">
-/* taste pass: hero entrance + micro-interactions */
-@keyframes tasteIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero{min-height:100vh;align-content:center}
-.hero-copy>*{animation:tasteIn .7s cubic-bezier(.22,.61,.36,1) both}
-.hero-copy>*:nth-child(1){animation-delay:.05s}
-.hero-copy>*:nth-child(2){animation-delay:.15s}
-.hero-copy>*:nth-child(3){animation-delay:.25s}
-.hero-copy>*:nth-child(4){animation-delay:.35s}
-.hero-copy>*:nth-child(5){animation-delay:.45s}
-.hero-copy>*:nth-child(6){animation-delay:.55s}
-.hero-visual{animation:tasteIn .8s cubic-bezier(.22,.61,.36,1) .3s both;overflow:hidden}
-.hero-visual img{transition:transform .5s ease}
-.hero-visual:hover img{transform:scale(1.03)}
-.btn-primary,.btn-secondary{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
-.btn-primary:hover,.btn-secondary:hover{transform:translateY(-2px)}
-.btn-primary:active,.btn-secondary:active{transform:translateY(0)}
-.bal-card,.tile,.step,.proof-item{transition:transform .2s ease,box-shadow .2s ease}
-.bal-card,.tile,.step,.proof-item:hover{transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.hero-copy>*,.hero-visual{animation:none!important}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مصروفي</title>
+<meta name="description" content="مصروفي — تطبيق ميزانية ليبي: إدخال يدوي وصوتي بالعربي، محافظ بالدينار، ميزانيات وأهداف وديون، بدون ربط بنكي. بياناتك على هاتفك فقط.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مصروفي">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<nav class="nav" aria-label="Main">
-  <a class="nav-logo" href="#top" aria-current="page">
-    <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#272727"/><rect x="14" y="30" width="8" height="20" rx="3" fill="#5B93E5"/><rect x="28" y="20" width="8" height="30" rx="3" fill="#5B93E5"/><rect x="42" y="36" width="8" height="14" rx="3" fill="#5B93E5"/></svg>
-    Masrufi
-  </a>
-  <ul class="nav-links">
-    <li><a href="#features">Features</a></li>
-    <li><a href="#privacy">Privacy</a></li>
-    <li><a href="#faq">FAQ</a></li>
-  </ul>
-  <a class="btn btn-primary" href="#beta">Join the beta</a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
+<div id="app">
+  <header class="app-header">
+    <div>
+      <div class="hi" id="greeting">مساء الخير</div>
+      <div class="name" id="user-name">أحمد</div>
+    </div>
+    <button class="avatar" id="btn-settings" aria-label="الإعدادات">أ</button>
+  </header>
+
+  <main id="views">
+    <section class="view active" id="view-home">
+      <div class="bal-card">
+        <div class="bal-label">الرصيد الكلي</div>
+        <div class="bal-num mono"><span id="total-balance">0.000</span> <span class="cur">د.ل</span></div>
+        <div class="bal-delta" id="week-delta">هذا الأسبوع: 0 د.ل</div>
+      </div>
+      <div class="month-bars" id="month-bars" aria-label="مصروف الأسبوع"></div>
+      <div class="row-between">
+        <h2 class="sec-title">آخر العمليات</h2>
+        <button class="link-btn" id="btn-all-tx">الكل</button>
+      </div>
+      <div id="recent-tx" class="tx-list"></div>
+    </section>
+
+    <section class="view" id="view-wallets">
+      <h2 class="sec-title">المحافظ</h2>
+      <div id="wallet-list" class="card-list"></div>
+      <button class="btn btn-secondary btn-block" id="btn-add-wallet">+ محفظة جديدة</button>
+    </section>
+
+    <section class="view" id="view-plan">
+      <h2 class="sec-title">ميزانية الشهر</h2>
+      <div id="budget-list" class="card-list"></div>
+      <button class="btn btn-secondary btn-block" id="btn-add-budget">+ ميزانية لفئة</button>
+      <h2 class="sec-title mt">الأهداف</h2>
+      <div id="goal-list" class="card-list"></div>
+      <button class="btn btn-secondary btn-block" id="btn-add-goal">+ هدف جديد</button>
+    </section>
+
+    <section class="view" id="view-more">
+      <h2 class="sec-title">الديون والأصول</h2>
+      <div class="networth-card" id="networth-card"></div>
+      <div id="debt-list" class="card-list"></div>
+      <button class="btn btn-secondary btn-block" id="btn-add-debt">+ دين / أصل</button>
+      <h2 class="sec-title mt">الأقساط والاشتراكات</h2>
+      <div id="inst-list" class="card-list"></div>
+      <button class="btn btn-secondary btn-block" id="btn-add-inst">+ قسط / اشتراك</button>
+      <h2 class="sec-title mt">اسأل مصروفي</h2>
+      <div class="ask-box">
+        <input type="text" id="ask-input" placeholder="مثال: شحال صرفت هذا الشهر؟">
+        <div id="ask-answer" class="ask-answer"></div>
+      </div>
+      <h2 class="sec-title mt">البيانات</h2>
+      <div class="data-btns">
+        <button class="btn btn-secondary" id="btn-export">تصدير JSON</button>
+        <button class="btn btn-secondary" id="btn-import">استيراد</button>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <button class="btn btn-danger" id="btn-reset">مسح الكل</button>
+      </div>
+      <div class="about">مصروفي · بياناتك محفوظة على هاتفك فقط · الإصدار 1.0</div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab-add" aria-label="إضافة عملية">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </button>
-</nav>
-<div class="mobile-panel" id="mobilePanel">
-  <a href="#features">Features</a>
-  <a href="#privacy">Privacy</a>
-  <a href="#faq">FAQ</a>
-  <a href="#beta">Join the beta</a>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="home"><span class="tab-ic">⌂</span>الرئيسية</button>
+    <button class="tab" data-view="wallets"><span class="tab-ic">▤</span>المحافظ</button>
+    <button class="tab" data-view="plan"><span class="tab-ic">◎</span>الخطة</button>
+    <button class="tab" data-view="more"><span class="tab-ic">⋯</span>المزيد</button>
+  </nav>
 </div>
-<main id="main">
-<header class="hero" id="top">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1 class="heading-1">Know where every dinar went</h1>
-      <p class="sub">Masrufi is a budgeting app built for how money actually works in Libya. Speak your expenses in Arabic, track wallets in dinars, and see your month clearly. No bank connection needed.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" href="#beta">Join the beta</a>
-        <a class="btn btn-secondary btn-lg" href="#features">See features</a>
-      </div>
-      <div class="proof-strip" aria-label="Product facts">
-        <div class="proof-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Arabic voice entry</div>
-        <div class="proof-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Libyan dinar first</div>
-        <div class="proof-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>No bank login, ever</div>
-      </div>
-    </div>
-    <div class="phone-wrap rv">
-      <div class="phone" role="img" aria-label="Masrufi app screen showing a Libyan dinar balance, weekly spending bars and recent transactions">
-        <div class="screen">
-          <div class="scr-top">
-            <div><div class="scr-hi">Good evening</div><div class="scr-name">Ahmed</div></div>
-            <div class="avatar">A</div>
-          </div>
-          <div class="bal-card">
-            <div class="bal-label">Total balance</div>
-            <div class="bal-num mono">4,283.60 <span>LYD</span></div>
-            <div class="bal-delta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>312.40 this week</div>
-          </div>
-          <div class="bars" aria-hidden="true">
-            <i style="height:38%"></i><i style="height:52%"></i><i class="hot" style="height:86%"></i><i style="height:44%"></i><i style="height:60%"></i><i style="height:31%"></i><i style="height:55%"></i>
-          </div>
-          <div class="tx"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A8A8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><div class="tt"><b>Groceries, Souq Al Jumaa</b><span>Food · Today</span></div><span class="amt out mono">−86.50</span></div>
-          <div class="tx"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A8A8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div class="tt"><b>Salary, clinic</b><span>Income · Yesterday</span></div><span class="amt in mono">+2,400.00</span></div>
-          <div class="tx"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A8A8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div class="tt"><b>Rent, Hay Al Andalus</b><span>Housing · 2 days ago</span></div><span class="amt out mono">−950.00</span></div>
-          <div class="voice-fab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0F18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3"/></svg></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-<section class="tagline" aria-label="Our promise">
-  <div class="container">
-    <p data-tagline>Budgeting apps were built for banks Libya does not have. Masrufi starts from how money moves here: cash, wallets, and your voice.</p>
-  </div>
-</section>
-<section id="features">
-  <div class="container">
-    <div class="section-head rv">
-      <h2 class="heading-2">Everything about your money, in one place</h2>
-      <p class="body-3">Income, expenses, transfers between wallets, budgets, assets, debts, goals and subscriptions. The full picture, not just a spending log.</p>
-    </div>
-    <div class="bento">
-      <article class="tile wide rv">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3"/></svg></div>
-        <h3 class="title-2">Say it, and it is logged</h3>
-        <p class="body-6">Tell Masrufi what you spent in Arabic, the way you would tell a friend. Voice entry turns a sentence into a categorized transaction in seconds, so the habit survives busy days.</p>
-      </article>
-      <article class="tile rv">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></div>
-        <h3 class="title-2">Wallets in dinars</h3>
-        <p class="body-6">Cash, cards and savings as separate wallets in LYD. Move money between them and the totals always add up.</p>
-      </article>
-      <article class="tile rv">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></div>
-        <h3 class="title-2">Budgets that push back</h3>
-        <p class="body-6">Set a monthly budget per category and watch the bar fill as you spend, before the month runs out.</p>
-      </article>
-      <article class="tile rv">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3 class="title-2">Debts and installments</h3>
-        <p class="body-6">Track what you owe and what is owed to you, plus installments and subscriptions, with your real net worth on top.</p>
-      </article>
-      <article class="tile wide rv">
-        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></div>
-        <h3 class="title-2">Your data leaves when you say so</h3>
-        <p class="body-6">Everything lives on your phone. Export the full record as a JSON file whenever you want a backup or a move. No account, no cloud copy you never asked for.</p>
-      </article>
-    </div>
-  </div>
-</section>
-<section>
-  <div class="container">
-    <div class="section-head rv">
-      <h2 class="heading-2">A habit that takes seconds</h2>
-    </div>
-    <div class="steps">
-      <article class="step rv"><span class="num">1</span><h3 class="title-2">Speak or type</h3><p class="body-6">Say the expense in Arabic right after you pay, or type it in. Either way it takes seconds, not a session.</p></article>
-      <article class="step rv"><span class="num">2</span><h3 class="title-2">Masrufi files it</h3><p class="body-6">The entry lands in the right wallet and category, and your budgets and balances update at once.</p></article>
-      <article class="step rv"><span class="num">3</span><h3 class="title-2">See the month clearly</h3><p class="body-6">Spending bars, category totals and net worth show where the money went and what is left to plan with.</p></article>
-    </div>
-  </div>
-</section>
-<section id="privacy">
-  <div class="container">
-    <div class="privacy rv">
-      <div>
-        <h2 class="heading-3">Private by design, not by promise</h2>
-        <p class="body-3">Most finance apps ask for your bank login because their business runs on your data. Libya has no bank feed to connect to, so Masrufi was designed around manual and voice entry from day one, and that turned into its biggest strength.</p>
-      </div>
-      <ul>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>No bank credentials are ever requested, stored or transmitted.</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Transactions, budgets and goals stay on your device.</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>A full JSON export means you can leave with everything, any time.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-<section id="faq">
-  <div class="container">
-    <div class="section-head rv" style="text-align:center;margin-left:auto;margin-right:auto">
-      <h2 class="heading-2">Questions, answered</h2>
-    </div>
-    <div class="faq">
-      <details class="rv"><summary>Why no bank connection?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p class="body-3">Libyan banks offer no spending feed for apps to read, so automatic import is not possible here. Masrufi is designed around that reality: fast manual and voice entry that takes seconds, with your data staying on your phone.</p></div></details>
-      <details class="rv"><summary>Does voice entry really understand Arabic?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p class="body-3">Yes. Speak naturally, the way you would describe the expense out loud, and Masrufi turns it into an amount, a category and a wallet. Typing is always there when speaking is awkward.</p></div></details>
-      <details class="rv"><summary>Which currency does it use?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p class="body-3">The Libyan dinar is the home currency across wallets, budgets and reports. It was built for LYD from the first screen, not adapted to it later.</p></div></details>
-      <details class="rv"><summary>Can I track debts and installments?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p class="body-3">Yes. Record what you owe and what others owe you, follow installment plans and subscriptions, and see the effect on your net worth in one number.</p></div></details>
-      <details class="rv"><summary>What happens to my data if I change phones?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p class="body-3">Export the complete record as a JSON file and keep it wherever you like. Your history is yours, in a format any tool can read.</p></div></details>
-      <details class="rv"><summary>When can I download it?<span class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B93E5" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="a"><p class="body-3">Masrufi is in active development for iPhone. Join the beta list below and you will be invited as soon as the first build opens.</p></div></details>
-    </div>
-  </div>
-</section>
-<section id="beta">
-  <div class="container">
-    <div class="final rv">
-      <h2 class="heading-2">Join the first beta</h2>
-      <p class="body-3">Early invites go to the list first. One email when the build opens, nothing else.</p>
-      <form class="waitlist" id="waitlistForm" novalidate>
-        <label class="skip" for="email">Email address</label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-        <button class="btn btn-primary btn-lg" type="submit">Invite me</button>
-        <span class="err" id="emailErr">Please enter a valid email address.</span>
-      </form>
-      <p class="form-note" id="formNote"></p>
-    </div>
-  </div>
-</section>
-</main>
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div>
-        <a class="nav-logo" href="#top">Masrufi</a>
-        <p class="caption-2" style="margin-top:8px;max-width:280px">A private budgeting app, designed and built in Libya.</p>
-      </div>
-      <ul class="foot-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#terms">Terms</a></li>
-      </ul>
-    </div>
-    <div class="legal">
-      <div id="privacy2"><h4>Privacy</h4><p>Masrufi stores your financial record on your device only. The beta list keeps the email you enter, used only for the invite, with an unsubscribe in every message.</p></div>
-      <div id="terms"><h4>Terms</h4><p>Masrufi is in development. Features shown describe the current build and may change before public release. Masrufi is a budgeting tool, not financial advice.</p></div>
-    </div>
-    <p class="caption-4" style="margin-top:32px">© <span id="yr"></span> Masrufi. All rights reserved.</p>
-  </div>
-</footer>
-<script>
-document.getElementById('yr').textContent=new Date().getFullYear();
-const t=document.getElementById('menuToggle'),p=document.getElementById('mobilePanel');
-t.addEventListener('click',()=>{const o=p.classList.toggle('open');t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');});
-p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{p.classList.remove('open');t.setAttribute('aria-expanded','false');}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:0.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const tl=document.querySelector('[data-tagline]');
-if(tl){tl.innerHTML=tl.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
-const words=[...tl.querySelectorAll('.w')];
-const wio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=words.indexOf(e.target);setTimeout(()=>e.target.classList.add('on'),Math.min(i*60,600));wio.unobserve(e.target);}}),{threshold:0.9,rootMargin:'0px 0px -10% 0px'});
-words.forEach(w=>wio.observe(w));}
-const f=document.getElementById('waitlistForm'),em=document.getElementById('email'),err=document.getElementById('emailErr'),note=document.getElementById('formNote');
-f.addEventListener('submit',ev=>{ev.preventDefault();const v=em.value.trim();
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.style.display='block';em.focus();return;}
-err.style.display='none';note.textContent='You are on the list. We will write to '+v+' when the beta opens.';f.reset();});
-</script>
+
+<div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-handle"></div>
+  <div id="sheet-content"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
 </body>
 </html>
